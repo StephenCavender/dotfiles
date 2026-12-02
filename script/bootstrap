@@ -7,6 +7,13 @@ DOTFILES_ROOT=$(pwd -P)
 
 set -e
 
+# Homebrew refuses to run as root, and git refuses to pull a repo owned by
+# another user. Run as yourself; the script asks for sudo where it needs it.
+if [ "$(id -u)" -eq 0 ]; then
+  echo '  [FAIL] Do not run bootstrap with sudo. Run it as your user: ./script/bootstrap' >&2
+  exit 1
+fi
+
 echo ''
 echo '  Requesting sudo access for system configuration...'
 sudo -v

@@ -2,6 +2,7 @@ tap "nikitabobko/tap"
 tap "felixkratz/formulae"
 tap "dlvhdr/formulae"
 tap "kitlangton/tap"
+tap "anomalyco/tap"
 
 brew "atuin"
 brew "bat"
@@ -57,7 +58,7 @@ cask "discord"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"
-cask "hex" # on-device push-to-talk dictation
+cask "anomalyco/tap/hex" # on-device push-to-talk dictation
 cask "localsend"
 cask "raycast"
 cask "kitlangton/tap/scrawl" # screen capture + narration for agents
@@ -68,4 +69,3 @@ cask "zen"
 
 # Requires App Store sign-in
 mas "Bear", id: 1091189122
-mas "Numbers", id: 409203825

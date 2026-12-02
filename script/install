@@ -32,17 +32,22 @@ export ZSH="${ZSH:-$DOTFILES_ROOT}"
 
 # Homebrew 7 refuses to load formulae/casks from untrusted third-party taps.
 # Tap + trust up front so `brew bundle` can install from them.
-TRUSTED_TAPS=(nikitabobko/tap felixkratz/formulae dlvhdr/formulae)
+# Keep in sync with the `tap` lines in Brewfile.
+TRUSTED_TAPS=(nikitabobko/tap felixkratz/formulae dlvhdr/formulae kitlangton/tap anomalyco/tap)
 echo "› brew trust ${TRUSTED_TAPS[*]}"
 for tap in "${TRUSTED_TAPS[@]}"; do brew tap "$tap"; done
 brew trust --tap "${TRUSTED_TAPS[@]}"
 
+# A single bad Brewfile entry (delisted app, renamed cask) must not block the
+# topic installers below. Record the failure and report it in the summary.
+failed=()
+
 echo "› brew bundle"
-brew bundle
+brew bundle || failed+=("brew bundle")
 
 if [ "$WORK_BREWFILE" = true ] && [ -f "Brewfile.work" ]; then
     echo "› brew bundle --file=Brewfile.work"
-    brew bundle --file=Brewfile.work
+    brew bundle --file=Brewfile.work || failed+=("brew bundle --file=Brewfile.work")
 elif [ "$WORK_BREWFILE" = true ] && [ ! -f "Brewfile.work" ]; then
     echo "› Brewfile.work not found, skipping work brewfile"
 elif [ "$WORK_BREWFILE" = false ] && [ -f "Brewfile.work" ]; then
@@ -61,7 +66,6 @@ fi
 # installs packages. Those run first; the rest run in sorted order so runs
 # are reproducible.
 FIRST=(mise supply-chain)
-failed=()
 
 run_installer() {
     echo "› $1"
@@ -85,7 +89,7 @@ done < <(find . -mindepth 2 -name install.sh -print0 | sort -z)
 if [ ${#failed[@]} -eq 0 ]; then
     echo "› all installers completed successfully"
 else
-    echo "› ${#failed[@]} installer(s) failed:" >&2
+    echo "› ${#failed[@]} step(s) failed:" >&2
     printf '  %s\n' "${failed[@]}" >&2
     exit 1
 fi

@@ -83,7 +83,10 @@ defaults write com.apple.dock autohide-time-modifier -float 0.5
 defaults write com.apple.dock persistent-apps -array
 
 # Disable default apps from launching at startup.
-osascript -e 'tell application "System Events" to delete every login item'
+# Needs Automation permission for System Events; if it's denied or times out,
+# warn instead of aborting the rest of the script under `set -e`.
+osascript -e 'tell application "System Events" to delete every login item' \
+  || echo "  [!!] Could not clear login items (grant Automation access to your terminal for System Events)" >&2
 
 # Xcode: Vim key bindings (Settings > Text Editing > Editing > Vim Mode).
 defaults write com.apple.dt.Xcode KeyBindingsMode -string Vi

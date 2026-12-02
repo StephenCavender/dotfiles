@@ -1,0 +1,11 @@
+# Preinstalled Apple apps to delete, one bundle ID per line.
+# Matched by bundle ID, not name, because Apple renames them
+# (e.g. "Numbers" -> "Numbers Creator Studio").
+# Find an app's ID: defaults read /Applications/<App>.app/Contents/Info CFBundleIdentifier
+# Anything removed can be reinstalled for free from the App Store.
+
+com.apple.garageband10   # GarageBand (also removes its sound library)
+com.apple.iMovieApp      # iMovie
+com.apple.Keynote        # Keynote
+com.apple.Numbers        # Numbers
+com.apple.Pages          # Pages

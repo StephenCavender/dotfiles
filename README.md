@@ -60,6 +60,7 @@ Custom scripts for branch management, conflict resolution, and productivity:
 ### macOS Optimization
 
 - **System Settings**: Automated macOS defaults for better developer experience
+- **Debloat**: `debloat/install.sh` deletes the preinstalled Apple apps listed in `debloat/apps` and turns off Siri and Game Center (`DRY_RUN=1` to preview)
 - **Path Management**: Intelligent PATH configuration for all tools
 - **Completion**: Comprehensive tab completion for shells and tools
 

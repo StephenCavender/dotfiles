@@ -65,6 +65,17 @@ fi
 # Install homebrew
 $ZSH/homebrew/install.sh 2>&1
 
+# homebrew/install.sh runs in a child process, so its `brew shellenv` doesn't
+# reach this shell. On a fresh machine brew isn't on PATH yet — load it here.
+if ! command -v brew > /dev/null 2>&1; then
+	for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+		if [ -x "$brew_bin" ]; then
+			eval "$("$brew_bin" shellenv)"
+			break
+		fi
+	done
+fi
+
 # Upgrade homebrew
 echo "› brew update"
 brew update
