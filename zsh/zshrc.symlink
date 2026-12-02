@@ -76,7 +76,8 @@ _cache_init() {
 }
 
 # zprof  # Uncomment with above to see timing
-(( $+commands[mise] )) && _cache_init "${commands[mise]}" mise activate zsh
+# mise is not cached: its activate output bakes in the current PATH (~9ms to run live)
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 # zoxide (Omarchy): z/zi, and feeds the frecency lookup in functions/c
 (( $+commands[zoxide] )) && _cache_init "${commands[zoxide]}" zoxide init zsh
 # atuin: must follow `fzf --zsh` so it owns Ctrl-R. Up arrow stays prefix search.
