@@ -2,6 +2,7 @@
 
 source "$CONFIG_DIR/scripts/config.sh"
 
+# Icons are SF Symbols (battery.*), rendered by SF Pro.
 BATT="$(pmset -g batt)"
 PERCENTAGE="$(echo "$BATT" | grep -Eo "\d+%" | cut -d% -f1)"
 CHARGING="$(echo "$BATT" | grep 'AC Power')"
@@ -10,48 +11,19 @@ if [ "$PERCENTAGE" = "" ]; then
   exit 0
 fi
 
-FONT_SIZE=18
-
-case "${PERCENTAGE}" in
-[8-9][0-9] | 100)
-  ICON="󱊣"
-  ;;
-[6-7][0-9])
-  ICON="󱊢"
-  ;;
-[3-5][0-9])
-  ICON="󱊢"
-  ;;
-[1-2][0-9])
-  ICON="󱊡"
-  ;;
-*)
-  ICON="󰂎"
-  ;;
+case "$PERCENTAGE" in
+  9[0-9] | 100) ICON="􀛨" ;;  # battery.100
+  [6-8][0-9])   ICON="􀺸" ;;  # battery.75
+  [3-5][0-9])   ICON="􀺶" ;;  # battery.50
+  [1-2][0-9])   ICON="􀛩" ;;  # battery.25
+  *)            ICON="􀛪" ;;  # battery.0
 esac
 
-if [[ "$CHARGING" != "" ]]; then
-  case "${PERCENTAGE}" in
-  9[0-9] | 100)
-    ICON="󱊦"
-    ;;
-  [6-8][0-9])
-    ICON="󱊥"
-    ;;
-  [3-5][0-9])
-    ICON="󱊥"
-    ;;
-  [1-2][0-9])
-    ICON="󱊤"
-    ;;
-  *)
-    ICON="󰢟"
-    ;;
-  esac
-  FONT_SIZE=22
+COLOR=$FG
+if [ -n "$CHARGING" ]; then
+  ICON="􀢋"                   # battery.100.bolt
+elif [ "$PERCENTAGE" -lt 20 ]; then
+  COLOR=$RED
 fi
 
-sketchybar --set "$NAME" \
-  icon="$ICON" \
-  icon.font="$FONT:Bold:$FONT_SIZE.0" \
-  icon.color=$FG
+sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR"

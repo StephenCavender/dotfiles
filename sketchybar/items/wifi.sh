@@ -6,8 +6,8 @@ wifi=(
   label.width=0
   padding_left=6
   padding_right=6
-  icon=󰖪
-  label.color=$COMMENT
+  icon=􀙈
+  label.color=$MUTED
   script="$CONFIG_DIR/plugins/wifi.sh"
 )
 

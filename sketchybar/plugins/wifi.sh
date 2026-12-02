@@ -2,8 +2,9 @@
 
 source "$CONFIG_DIR/scripts/config.sh"
 
-ICON_DISCONNECTED="󰖪"
-ICON_CONNECTED="󰖩"
+# SF Symbols, rendered by SF Pro.
+ICON_DISCONNECTED="􀙈"  # wifi.slash
+ICON_CONNECTED="􀙇"     # wifi
 
 update() {
   ssid=$(ipconfig getsummary $(networksetup -listallhardwareports |
@@ -17,16 +18,13 @@ update() {
   else
     LABEL=$ssid
     ICON=$ICON_CONNECTED
-    COLOR=$GREEN
+    COLOR=$FG
   fi
 
   sketchybar --set $NAME \
     icon="$ICON" \
     label="$LABEL" \
-    icon.color=$FG \
-    label.color="$COLOR" \
-    icon.font="$FONT:Bold:21.0" \
-    label.font="$FONT:Semibold:13.0"
+    label.color="$COLOR"
 }
 
 click() {

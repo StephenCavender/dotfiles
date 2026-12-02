@@ -96,7 +96,7 @@ on-mode-changed = []
     inner.vertical =   5
     outer.left =       10
     outer.bottom =     10
-    outer.top =        [{ monitor."Built-in Retina Display" = 13 }, 45]  # bar height (35) + 10 gap; built-in already gets 32pt reserved by macOS for the notch, so only needs 13 more
+    outer.top =        [{ monitor."Built-in Retina Display" = 10 }, 42]  # 10pt below the bar. Built-in: macOS reserves the 32pt notch row the bar sits in. External: bar height (32) + 10
     outer.right =      10
 
 # 'main' binding mode declaration

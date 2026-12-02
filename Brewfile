@@ -57,6 +57,7 @@ cask "nikitabobko/tap/aerospace"
 cask "discord"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
+cask "font-sf-pro" # SketchyBar text + SF Symbols icons
 cask "ghostty"
 cask "anomalyco/tap/hex" # on-device push-to-talk dictation
 cask "localsend"

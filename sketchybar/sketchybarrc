@@ -10,11 +10,10 @@ source "$CONFIG_DIR/scripts/config.sh"
 
 sketchybar --bar \
   position=top \
-  height=35 \
-  color=$BG \
-  border_color=$PURPLE_40 \
+  height=$BAR_HEIGHT \
+  color=$BAR_COLOR \
   corner_radius=0 \
-  blur_radius=10 \
+  blur_radius=$BAR_BLUR \
   border_width=0 \
   y_offset=0 \
   margin=0 \
@@ -28,10 +27,16 @@ sketchybar --bar \
 default=(
   padding_left=5
   padding_right=5
-  icon.font="$FONT:Bold:17.0"
-  label.font="$FONT:Semibold:14.0"
+  icon.font="$ICON_FONT"
+  label.font="$LABEL_FONT"
   icon.color=$FG
   label.color=$FG
+  icon.shadow.drawing=on
+  icon.shadow.color=$SHADOW
+  icon.shadow.distance=1
+  label.shadow.drawing=on
+  label.shadow.color=$SHADOW
+  label.shadow.distance=1
   icon.padding_left=4
   icon.padding_right=4
   label.padding_left=4
@@ -63,11 +68,15 @@ for monitor in $(aerospace list-monitors --format "%{monitor-appkit-nsscreen-scr
       display="$display_id" \
       drawing=on \
       icon="$sid" \
-      icon.font="$FONT:Bold:18.0" \
-      icon.padding_left=2 \
-      icon.padding_right=3 \
-      padding_left=8 \
-      padding_right=8 \
+      icon.font="$SPACE_FONT" \
+      icon.padding_left=7 \
+      icon.padding_right=7 \
+      padding_left=1 \
+      padding_right=1 \
+      background.color=$HIGHLIGHT \
+      background.corner_radius=5 \
+      background.height=22 \
+      background.drawing=off \
       label.drawing=off \
       click_script="aerospace workspace $sid" \
       script="$CONFIG_DIR/plugins/aerospace.sh $sid" \

@@ -2,26 +2,14 @@
 
 source "$CONFIG_DIR/scripts/config.sh"
 
+# Icons are SF Symbols (speaker.*), rendered by SF Pro.
 if [ "$SENDER" = "volume_change" ]; then
-  VOLUME="$INFO"
-
-  case "$VOLUME" in
-  [7-9][0-9] | 100)
-    ICON=""
-    ;;
-  [2-6][0-9])
-    ICON=""
-    ;;
-  [1-9] | [1-1][0-9])
-    ICON=""
-    ;;
-  *)
-    ICON=""
-    ;;
+  case "$INFO" in
+    [6-9][0-9] | 100) ICON="􀊩" ;;  # speaker.wave.3.fill
+    [3-5][0-9])       ICON="􀊧" ;;  # speaker.wave.2.fill
+    [1-9] | [1-2][0-9]) ICON="􀊥" ;;  # speaker.wave.1.fill
+    *)                ICON="􀊣" ;;  # speaker.slash.fill
   esac
 
-  sketchybar --set "$NAME" \
-    icon="$ICON" \
-    icon.font="$FONT:Bold:22.0" \
-    icon.color=$FG
+  sketchybar --set "$NAME" icon="$ICON"
 fi

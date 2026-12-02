@@ -48,6 +48,10 @@ defaults write com.apple.Safari.plist ShowFavoritesBar -bool false
 # Hide the macOS menu bar (requires restart or logout/login)
 defaults write NSGlobalDomain _HIHideMenuBar -bool true
 defaults write NSGlobalDomain AppleMenuBarVisibleInFullscreen -bool false
+# The defaults above only apply at next login; apply auto-hide now so SketchyBar
+# can use the top row (otherwise it sits below the native menu bar / notch).
+swift "$(dirname "$0")/menubar-autohide.swift" \
+  || echo "  [!!] Could not hide the menu bar now; log out and back in to apply" >&2
 
 # Set up Safari for development.
 defaults write com.apple.Safari.SandboxBroker ShowDevelopMenu -bool true
