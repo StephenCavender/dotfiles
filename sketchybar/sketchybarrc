@@ -84,10 +84,12 @@ for monitor in $(aerospace list-monitors --format "%{monitor-appkit-nsscreen-scr
   done
 done
 
+# Right-side items stack right to left in the order added: clock sits at the
+# far right like the native menu bar, with status icons to its left.
+source "$ITEM_DIR/clock.sh"
 source "$ITEM_DIR/wifi.sh"
 source "$ITEM_DIR/volume.sh"
 source "$ITEM_DIR/battery.sh"
-source "$ITEM_DIR/clock.sh"
 
 sketchybar --hotload on
 sketchybar --update

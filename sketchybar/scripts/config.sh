@@ -19,8 +19,8 @@ export ICON_FONT="$FONT:Regular:15.0"      # SF Symbols status icons
 
 export WHITE=0xffffffff
 export FG=$WHITE                  # Primary text and icons
-export MUTED=0x80ffffff           # Empty workspaces, secondary text
-export HIGHLIGHT=0x33ffffff       # Focused-workspace pill
+export MUTED=0xa6ffffff           # Empty workspaces, secondary text (65%)
+export HIGHLIGHT=0x59ffffff       # Focused-workspace pill (35%)
 export SHADOW=0x66000000          # Text shadow, keeps white legible on light wallpapers
 export RED=0xffff453a             # macOS system red
 export GREEN=0xff30d158           # macOS system green
