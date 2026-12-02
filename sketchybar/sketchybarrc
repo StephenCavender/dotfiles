@@ -22,7 +22,7 @@ sketchybar --bar \
   sticky=on \
   font_smoothing=on \
   padding_left=10 \
-  padding_right=10
+  padding_right=20
 
 default=(
   padding_left=5
