@@ -74,13 +74,7 @@ defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool fa
 # Don't rearrange Spaces by most recent use; keeps AeroSpace workspaces stable.
 defaults write com.apple.dock mru-spaces -bool false
 
-# Automatically hide the dock.
-defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock autohide-delay -float 0
-defaults write com.apple.dock autohide-time-modifier -float 0.5
-
-# Remove default apps from dock.
-defaults write com.apple.dock persistent-apps -array
+# Dock contents and auto-hide live in debloat/install.sh.
 
 # Disable default apps from launching at startup.
 # Needs Automation permission for System Events; if it's denied or times out,
@@ -96,3 +90,6 @@ sudo nvram StartupMute=%01
 
 # Suppress the "Last login" banner in new terminals.
 touch "$HOME/.hushlogin"
+
+# Restart the Dock so the Dock settings above (hot corner, Spaces) take effect.
+killall Dock || true

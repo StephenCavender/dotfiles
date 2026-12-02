@@ -78,6 +78,21 @@ run defaults write com.apple.gamed Disabled -bool true
 run launchctl disable "gui/$UID_NUM/com.apple.gamed"
 run launchctl bootout "gui/$UID_NUM/com.apple.gamed" 2>/dev/null || true
 
+# --- Dock --------------------------------------------------------------------
+
+# Empty the Dock (Finder and Trash are permanent and stay), hide recent apps,
+# and auto-hide it. Folders on the right side, like Downloads, are left alone.
+run defaults write com.apple.dock persistent-apps -array
+run defaults write com.apple.dock recent-apps -array
+run defaults write com.apple.dock show-recents -bool false
+run defaults write com.apple.dock autohide -bool true
+run defaults write com.apple.dock autohide-delay -float 0
+run defaults write com.apple.dock autohide-time-modifier -float 0.5
+
+# The running Dock ignores these until restarted, and writes its old state back
+# over them when it exits. Restart it so the changes take effect and stick.
+run killall Dock || true
+
 echo "› debloat done"
 echo "  Apple Intelligence has no reliable scripted toggle; turn it off in"
 echo "  System Settings > Apple Intelligence & Siri if you haven't."
