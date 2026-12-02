@@ -6,18 +6,14 @@ source "$CONFIG_DIR/scripts/config.sh"
 FOCUSED="${FOCUSED_WORKSPACE:-$(aerospace list-workspaces --focused)}"
 WINDOWS="$(aerospace list-windows --workspace "$1" --count 2>/dev/null)"
 
-# Workspaces with windows are bright; empty ones are dimmed.
-if [ "${WINDOWS:-0}" -gt 0 ] || [ "$1" = "$FOCUSED" ]; then
-  ICON_COLOR=$FG
-else
-  ICON_COLOR=$MUTED
-fi
-
-# The focused workspace gets a translucent pill (styled in sketchybarrc).
+# Three levels, no background: focused is full white, workspaces with windows
+# are muted, empty ones are dim.
 if [ "$1" = "$FOCUSED" ]; then
-  HIGHLIGHTED=on
+  ICON_COLOR=$FG
+elif [ "${WINDOWS:-0}" -gt 0 ]; then
+  ICON_COLOR=$MUTED
 else
-  HIGHLIGHTED=off
+  ICON_COLOR=$DIM
 fi
 
-sketchybar --set "$NAME" icon.color="$ICON_COLOR" background.drawing="$HIGHLIGHTED"
+sketchybar --set "$NAME" icon.color="$ICON_COLOR"
