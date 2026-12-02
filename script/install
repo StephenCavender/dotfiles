@@ -32,8 +32,8 @@ export ZSH="${ZSH:-$DOTFILES_ROOT}"
 
 # Homebrew 7 refuses to load formulae/casks from untrusted third-party taps.
 # Tap + trust up front so `brew bundle` can install from them.
-# Keep in sync with the `tap` lines in Brewfile.
-TRUSTED_TAPS=(nikitabobko/tap felixkratz/formulae dlvhdr/formulae kitlangton/tap anomalyco/tap)
+# Keep in sync with the `tap` lines in Brewfile and Brewfile.work.
+TRUSTED_TAPS=(nikitabobko/tap felixkratz/formulae dlvhdr/formulae kitlangton/tap anomalyco/tap getsentry/xcodebuildmcp mobile-dev-inc/tap)
 echo "› brew trust ${TRUSTED_TAPS[*]}"
 for tap in "${TRUSTED_TAPS[@]}"; do brew tap "$tap"; done
 brew trust --tap "${TRUSTED_TAPS[@]}"

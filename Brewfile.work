@@ -15,13 +15,18 @@ brew "pre-commit"
 brew "redis"
 brew "sf"
 brew "sops"
+brew "xh" # fast curl/httpie alternative for API work
+brew "cloudflared" # tunnel local backend to physical devices
 
-# React Native / iOS
+# React Native / iOS / Android
 brew "aria2" # xcodes uses it for 3-5x faster Xcode downloads
-brew "cocoapods"
-brew "fastlane"
+brew "cocoapods" # fallback; projects pin via Gemfile (bundle exec)
+brew "fastlane" # fallback; projects pin via Gemfile (bundle exec)
+brew "scrcpy" # mirror + control physical Android devices
 brew "watchman"
 brew "xcodes"
+tap "mobile-dev-inc/tap"
+brew "mobile-dev-inc/tap/maestro" # mobile E2E flows (cask "maestro" is an unrelated app)
 
 # Native iOS/macOS: Xcode from nvim + agents
 tap "getsentry/xcodebuildmcp"
@@ -33,10 +38,9 @@ brew "xcode-build-server" # sourcekit-lsp <-> xcodeproj bridge (xcodebuild.nvim 
 
 cask "android-studio"
 cask "dbeaverlite"
-cask "freelens"
-cask "google-chrome"
+cask "google-chrome" # web dev + required by React Native DevTools
 cask "google-drive"
+cask "mitmproxy" # inspect simulator/device HTTP(S) traffic
 cask "slack"
 cask "zoom"
-cask "zulu@11"
-cask "zulu@17"
+# JDK comes from mise (mise/config.toml), not zulu casks
