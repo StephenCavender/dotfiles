@@ -36,4 +36,8 @@ deleted    = ""
 [custom.git_worktree]
 command = "printf '⎇'"
 when = "[ -f $(git rev-parse --git-dir 2>/dev/null)/commondir ]"
+# Plain sh, not $SHELL: ~/.zshenv sources the full .zshrc in non-interactive
+# zsh, which pushes this check past command_timeout on new shells.
+shell = ["sh"]
+require_repo = true
 format = "[$output](bold yellow) "
