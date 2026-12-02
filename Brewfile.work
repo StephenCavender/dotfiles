@@ -42,5 +42,4 @@ cask "google-chrome" # web dev + required by React Native DevTools
 cask "google-drive"
 cask "mitmproxy" # inspect simulator/device HTTP(S) traffic
 cask "slack"
-cask "zoom"
 # JDK comes from mise (mise/config.toml), not zulu casks
