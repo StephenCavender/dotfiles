@@ -40,6 +40,36 @@ fail () {
   exit 1
 }
 
+setup_ssh () {
+  local key="$HOME/.ssh/id_ed25519"
+  if ! [ -f "$key" ]
+  then
+    info 'generating ssh key'
+    mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+    ssh-keygen -t ed25519 -C "$(whoami)@$(hostname -s)" -f "$key"
+    # ssh/config isn't linked yet; store the passphrase in the keychain now so ssh doesn't keep asking
+    ssh-add --apple-use-keychain "$key"
+  fi
+
+  # gitconfig rewrites github https URLs to ssh, so later pulls need a working key
+  if ssh -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 | grep -q 'successfully authenticated'
+  then
+    success 'ssh key works with github'
+    return
+  fi
+
+  pbcopy < "$key.pub"
+  open 'https://github.com/settings/ssh/new'
+  user ' - Public key copied to clipboard. Add it on GitHub, then press enter'
+  read -r
+  if ssh -T git@github.com 2>&1 | grep -q 'successfully authenticated'
+  then
+    success 'ssh key works with github'
+  else
+    fail 'github rejected the ssh key; add it at https://github.com/settings/keys and re-run'
+  fi
+}
+
 setup_gitconfig () {
   if ! [ -f git/gitconfig.local.symlink ]
   then
@@ -187,6 +217,7 @@ setup_shell () {
 }
 
 setup_gitconfig
+setup_ssh
 install_dotfiles
 
 # If we're on a Mac, let's install and setup homebrew.
