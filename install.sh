@@ -27,4 +27,5 @@ else
 fi
 
 cd "$DOTFILES_DIR"
-./script/bootstrap
+# stdin is the curl pipe; prompts need the terminal
+./script/bootstrap < /dev/tty
