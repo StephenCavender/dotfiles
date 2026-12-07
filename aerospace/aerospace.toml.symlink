@@ -239,3 +239,8 @@ on-mode-changed = []
 [[on-window-detected]]
     if.app-id = 'us.zoom.xos'
     run = ['layout floating', 'move-node-to-workspace Z']
+
+# React Native DevTools floats so it can sit beside the iOS Simulator.
+[[on-window-detected]]
+    if.app-id = 'dev.reactnative.devtools'
+    run = 'layout floating'
