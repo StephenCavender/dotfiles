@@ -7,7 +7,6 @@ pnpm = "latest"
 
 [settings]
 disable_backends = ["aqua"]
-# Honor .ruby-version files (what rbenv used to do)
 idiomatic_version_file_enable_tools = ["ruby"]
 
 [settings.status]
