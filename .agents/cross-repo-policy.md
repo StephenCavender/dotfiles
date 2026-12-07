@@ -25,13 +25,13 @@ Format, using the language's own comment token:
 - Task work flags debt but never folds it in. Debt adjacent to the change is not permission to fix it in that PR. Mark it, name it once in the PR description, move on.
 - Deliberate shortcut with a known ceiling: `// TECH-DEBT(scope): <ceiling>; <upgrade path>`, e.g. `// TECH-DEBT(billing): global lock; per-account locks if throughput matters`.
 - Existing markers in a file you touch stay untouched unless the task is that debt.
-- A marker is not a ticket. Debt that blocks something gets a ticket, and the marker cites it: `// TECH-DEBT(inform-sync): ... see CU-86exxxxx`.
+- A marker is not a ticket. Debt that blocks something gets a ticket, and the marker cites it: `// TECH-DEBT(scope): ... see <TICKET-ID>`.
 
 ## Review tier
 
 Placeholder. To be filled from a later session.
 
-Shape: which review a PR gets (self, AI cross-review, human, senior) and what decides it (diff size, blast radius, surface touched). Inputs in the otto workspace: `docs/agent-rigor-modes.md` levers, `pr:review-inbox` model-per-PR selection, `code:cross-review`, the former 1,000-line senior-review flag from `docs/content-caps.md`.
+Shape: which review a PR gets (self, AI cross-review, human, senior) and what decides it (diff size, blast radius, surface touched).
 
 ## PR package
 
