@@ -10,3 +10,6 @@
 .headroom/
 
 **/.claude/settings.local.json
+
+# Per-task agent context, never committed
+CLAUDE.local.md
