@@ -3,6 +3,7 @@
 Personal scope only. Rules true in every repo live in `cross-repo-policy.md` (imported below). Anything unique to a repo lives in that repo's `AGENTS.md`. Procedures are skills. Each instruction lives at the widest scope where it is true, and nowhere else.
 
 @~/.dotfiles/.agents/cross-repo-policy.md
+@~/.dotfiles/.agents/reader.md
 
 ## Sessions
 

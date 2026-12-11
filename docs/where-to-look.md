@@ -12,4 +12,5 @@
 | Add new tool config | New subdirectory with `*.symlink` and/or `install.sh` (never a top-level file) |
 | Add opencode command | `opencode/command/<name>.md` |
 | Add agent skill | `.agents/skills/<name>/SKILL.md` (shared by opencode, pi, Claude, Gemini) |
+| Change how agent output is written for me | `.agents/reader.md` (rules grow via the `unclear` skill) |
 | Change package cooldown window | `supply-chain/` (npm/pnpm/bun/pip minimum release age) |
