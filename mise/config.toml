@@ -4,6 +4,7 @@ python = "latest"
 ruby = "latest"
 java = "zulu-17" # React Native / Android Gradle Plugin baseline
 pnpm = "latest"
+"github:pnpm/pnpm" = "latest"
 
 [settings]
 disable_backends = ["aqua"]
