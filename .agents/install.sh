@@ -68,3 +68,22 @@ for dest in "${TARGETS[@]}"; do
 done
 
 echo "✅ Universal rules wired -> .agents/AGENTS.universal.md"
+
+# Claude Code reads skills from ~/.claude/skills. Link per skill, not the whole
+# dir: other repos (e.g. work) link their own skills in there too.
+CLAUDE_SKILLS="$HOME/.claude/skills"
+mkdir -p "$CLAUDE_SKILLS"
+for skill in "$AGENTS_DIR"/skills/*/; do
+  skill="${skill%/}"
+  dest="$CLAUDE_SKILLS/$(basename "$skill")"
+  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$skill" ]; then
+    continue
+  fi
+  # Same name from another source: leave it, the owner decides which wins.
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    echo "  !! $dest exists and is not ours — leaving it alone." >&2
+    continue
+  fi
+  ln -s "$skill" "$dest"
+  echo "  linked: $dest"
+done
