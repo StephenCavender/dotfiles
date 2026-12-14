@@ -78,6 +78,10 @@ run defaults write com.apple.gamed Disabled -bool true
 run launchctl disable "gui/$UID_NUM/com.apple.gamed"
 run launchctl bootout "gui/$UID_NUM/com.apple.gamed" 2>/dev/null || true
 
+# Tips: stop tipsd now and keep it from starting at login (no Tips notifications).
+run launchctl disable "gui/$UID_NUM/com.apple.tipsd"
+run launchctl bootout "gui/$UID_NUM/com.apple.tipsd" 2>/dev/null || true
+
 # --- Dock --------------------------------------------------------------------
 
 # Empty the Dock (Finder and Trash are permanent and stay), hide recent apps,
