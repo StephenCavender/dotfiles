@@ -83,6 +83,12 @@ brew update
 echo "› brew upgrade"
 brew upgrade
 
+# AeroSpace's running server must restart after an upgrade, or the CLI and server mismatch.
+if pgrep -xq AeroSpace && aerospace --version 2>&1 | grep -q "versions don't match"; then
+	echo "› restart AeroSpace"
+	osascript -e 'quit app "AeroSpace"' && sleep 1 && open -a AeroSpace
+fi
+
 # Install software
 echo "› script/install"
 $ZSH/script/install
