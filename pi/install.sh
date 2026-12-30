@@ -3,9 +3,7 @@ set -e
 
 # Install pi (earendil-works/pi) config to ~/.pi/agent/
 #
-# Shares the same .agents/skills directory as opencode and caveman.
-# pi has no MCP support by design — capabilities live in skills (CLI tools +
-# README), so the shared skills dir is the whole integration surface.
+# pi reads skills from ~/.agents/skills itself, so they need no setting here.
 #
 # Universal rules are NOT wired here — .agents/install.sh owns that for every
 # harness, so the symlink logic lives in one place instead of four.
@@ -17,13 +15,13 @@ CONFIG_DIR="$HOME/.pi/agent"
 
 mkdir -p "$CONFIG_DIR"
 
-# Settings (points skills[] at the shared .agents/skills dir)
+# Settings
 echo "› Installing pi settings"
 ln -sf "$PI_DIR/settings.json" "$CONFIG_DIR/settings.json"
 
 echo "✅ pi configured"
 echo "   Settings: $CONFIG_DIR/settings.json -> dotfiles/pi/settings.json"
-echo "   Skills:   .agents/skills (via settings skills[])"
+echo "   Skills:   ~/.agents/skills (read natively)"
 echo "   Rules:    handled by .agents/install.sh (shared)"
 
 # pi ships via its own installer (managed install: own dir, independent of the

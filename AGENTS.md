@@ -10,7 +10,8 @@ Task-specific file locations: [docs/where-to-look.md](docs/where-to-look.md)
 - Private env vars → `~/.localrc` only — never in repo files
 - Zsh load order: `*.path.zsh` first → all other `*.zsh` → `compinit` → `*.completion.zsh`
 - Don't `cd` inside scripts — use subshells or `$DOTFILES_ROOT`-relative paths
-- `.agents/install.sh` wires universal rules into every harness; `opencode/install.sh` installs commands + symlinks `.agents/skills` — run after changes
+- `~/.agents` is a symlink to `.agents/`. Run `.agents/install.sh` after adding or removing a skill; run `opencode/install.sh` after changing commands
+- This repo is public: no work content in `.agents/`
 
 ## CONVENTIONS
 

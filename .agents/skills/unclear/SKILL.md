@@ -1,6 +1,6 @@
 ---
 name: unclear
-description: "The last output did not land. Re-pitch it, log why it missed, and turn repeat misses into rules in ~/.dotfiles/.agents/reader.md. Use when the user says 'unclear', 'wait what', 'I don't get this', or asks you to explain your own output again."
+description: "The last output did not land. Re-pitch it, log why it missed, and turn repeat misses into rules in ~/.agents/AGENTS.md. Use when the user says 'unclear', 'wait what', 'I don't get this', or asks you to explain your own output again."
 ---
 
 # Unclear
@@ -38,8 +38,8 @@ Artifact types: `chat`, `ticket`, `pr`, `review-comment`, `code-comment`, `commi
 
 Read the log. If this cause now appears 2 or more times for the same kind of fix:
 
-1. Check `~/.dotfiles/.agents/reader.md`. If a rule already covers it, the rule is not working: sharpen it instead of adding one.
-2. Otherwise append one rule under `## Learned from misses`: one imperative line, no work-specific content (the repo is public), in the form `- <rule> (<artifact type>, <YYYY-MM-DD>)`.
+1. Check "Writing for me" in `~/.agents/AGENTS.md`. If a rule already covers it, the rule is not working: sharpen it instead of adding one.
+2. Otherwise append one rule under `### Learned from misses`: one imperative line, no work-specific content (the repo is public), in the form `- <rule> (<artifact type>, <YYYY-MM-DD>)`.
 3. Tell the user the rule in one line. Do not commit.
 
 A single miss does not make a rule. Log it and stop.

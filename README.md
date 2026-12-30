@@ -31,10 +31,10 @@ Manual steps after bootstrap:
 
 Skills and universal rules live in a harness-neutral `.agents/` directory so multiple coding agents (OpenCode, [pi](https://pi.dev), Claude Code, Gemini CLI) can share one source of truth. OpenCode-specific commands stay under `opencode/`.
 
-- **Skills** (`.agents/skills/`): `audit-context` (trim agent instruction bloat), `clarify` (Socratic interrogation), `github-cli` (gh CLI in place of the GitHub MCP), `init-agents` (scaffold AGENTS.md), `plan`, `refine`, `reground`, `tdd-loop`
-- **Commands** (`opencode/command/`): `review`, `security-audit`, `a11y-audit`, `remove-slop`, `commit`, `spec`, plus the caveman set (`caveman`, `caveman-commit`, `caveman-review`, `caveman-help`)
-- **Universal rules** (`.agents/AGENTS.universal.md`): one canonical ruleset. `.agents/install.sh` symlinks it into each harness's global config under whatever filename that harness reads — `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`.
-- **Harnesses**: `opencode/` wires its commands, `pi/` its settings; both share `.agents/skills`. pi is installed separately via `curl -fsSL https://pi.dev/install.sh | sh`.
+- **Skills** (`.agents/skills/`): a few of my own plus unedited third-party ones, tracked in `.agents/.skill-lock.json` and credited in `.agents/THIRD-PARTY.md`. To update: `npx skills update -g`, then review the git diff.
+- **Commands** (`opencode/command/`): `review`, `security-audit`, `a11y-audit`, `remove-slop`, `commit`, `spec`
+- **Universal rules** (`.agents/AGENTS.md`): one ruleset. `.agents/install.sh` links `~/.agents` here, then links the rules to the filename each harness reads and the skills into `~/.claude/skills`.
+- **Harnesses**: `opencode/` wires its commands, `pi/` its settings; both read `~/.agents/skills`. pi is installed separately via `curl -fsSL https://pi.dev/install.sh | sh`.
 
 ### Shell Environment
 

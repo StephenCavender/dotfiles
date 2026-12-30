@@ -1,3 +1,6 @@
 git/gitconfig.local.symlink
 Brewfile.lock.json
 .omo/
+
+# Written by `rex skill setup` through the ~/.agents symlink
+.agents/skills/rex/

@@ -1,18 +1,15 @@
 #!/bin/bash
 set -e
 
-# Install OpenCode commands and skills to ~/.config/opencode/
+# Install OpenCode commands to ~/.config/opencode/
 #
-# Skills live in the harness-neutral ~/.dotfiles/.agents/ directory so opencode,
-# pi, and caveman can all share one source of truth. Commands stay
-# opencode-specific (their format is not portable).
+# OpenCode reads skills from ~/.agents/skills itself, so they need no link here.
+# Commands stay opencode-specific (their format is not portable).
 #
 # Universal rules are NOT wired here — .agents/install.sh owns that for every
 # harness, so the symlink logic lives in one place instead of four.
 
 OPENCODE_DIR="$(cd "$(dirname "$0")" && pwd)"
-DOTFILES_ROOT="$(cd "$OPENCODE_DIR/.." && pwd)"
-AGENTS_DIR="$DOTFILES_ROOT/.agents"
 CONFIG_DIR="$HOME/.config/opencode"
 
 mkdir -p "$CONFIG_DIR"
@@ -22,13 +19,11 @@ echo "› Installing commands"
 rm -rf "$CONFIG_DIR/commands"
 ln -sf "$OPENCODE_DIR/command" "$CONFIG_DIR/commands"
 
-# Install shared skills (from .agents/, shared across harnesses)
-echo "› Installing skills (shared from .agents/)"
-rm -rf "$CONFIG_DIR/skills"
-ln -sf "$AGENTS_DIR/skills" "$CONFIG_DIR/skills"
+# Older installs linked the skills here too, which registered them twice.
+if [ -L "$CONFIG_DIR/skills" ]; then rm "$CONFIG_DIR/skills"; fi
 
 
 echo "✅ OpenCode configured"
 echo "   Commands: $CONFIG_DIR/commands/  (opencode-specific)"
-echo "   Skills:   $CONFIG_DIR/skills/    -> .agents/skills (shared)"
+echo "   Skills:   ~/.agents/skills (read natively)"
 echo "   Rules:    handled by .agents/install.sh (shared)"
