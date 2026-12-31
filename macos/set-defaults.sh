@@ -45,13 +45,13 @@ defaults write com.apple.dock wvous-bl-modifier -int 0
 # Hide Safari's bookmark bar.
 defaults write com.apple.Safari.plist ShowFavoritesBar -bool false
 
-# Hide the macOS menu bar (requires restart or logout/login)
-defaults write NSGlobalDomain _HIHideMenuBar -bool true
+# Show the macOS menu bar while SketchyBar is off (to hide it again, set
+# this and the osascript value below to true).
+defaults write NSGlobalDomain _HIHideMenuBar -bool false
 defaults write NSGlobalDomain AppleMenuBarVisibleInFullscreen -bool false
-# The defaults above only apply at next login; apply auto-hide now so SketchyBar
-# can use the top row (otherwise it sits below the native menu bar / notch).
-swift "$(dirname "$0")/menubar-autohide.swift" \
-  || echo "  [!!] Could not hide the menu bar now; log out and back in to apply" >&2
+# The defaults above only apply at next login; apply the menu bar setting now.
+osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to false' \
+  || echo "  [!!] Could not show the menu bar now; log out and back in to apply" >&2
 
 # Set up Safari for development.
 defaults write com.apple.Safari.SandboxBroker ShowDevelopMenu -bool true

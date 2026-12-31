@@ -63,6 +63,7 @@ cask "anomalyco/tap/hex" # on-device push-to-talk dictation
 cask "localsend"
 cask "raycast"
 cask "kitlangton/tap/scrawl" # screen capture + narration for agents
+cask "anomalyco/tap/spaceman" # tiling window manager; on trial in place of aerospace
 cask "font-sketchybar-app-font"
 cask "vlc"
 cask "zed"

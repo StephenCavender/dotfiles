@@ -13,8 +13,8 @@ after-startup-command = [
     'exec-and-forget /bin/bash ~/.config/borders/bordersrc',
 ]
 
-# Start AeroSpace at login
-start-at-login = true
+# Off while trying Spaceman; two window managers fight over the same windows
+start-at-login = false
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
